@@ -1,5 +1,7 @@
 # Minimal bot templates: Telegram (aiogram 3) and Discord (discord.py)
 
+Русская версия: [README.ru.md](README.ru.md)
+
 Two small, working bots and one webhook server. Each one is a single file. No database, no framework, no test suite.
 
 They are here because most "my bot does not answer" problems come from the same five setup mistakes. These templates have the right setup from the start:
