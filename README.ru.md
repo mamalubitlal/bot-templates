@@ -1,0 +1,82 @@
+# Готовые шаблоны ботов: Telegram (aiogram 3) и Discord (discord.py)
+
+Два маленьких рабочих бота и один сервер вебхука. Каждый — один файл. Без базы данных, без фреймворка, без тестов.
+
+Они здесь потому, что почти все жалобы «бот не отвечает» сводятся к пяти ошибкам в настройке. В этих шаблонах настройка уже верная:
+
+- токен читается из переменной окружения, а не вставлен в код
+- бот Discord просит только те intents, которые использует
+- сервер вебхука отвечает `200` сразу и ничего не делает в обработчике
+- с одним токеном работает один процесс, поэтому 409 Conflict не бывает
+
+## Что внутри
+
+| Путь | Что это |
+| --- | --- |
+| `telegram/bot.py` | Бот-эхо на aiogram 3, polling или вебхук |
+| `telegram/set_webhook.py` | Одна команда, чтобы указать Telegram ваш адрес HTTPS |
+| `discord/bot.py` | Бот Discord на discord.py, отвечает на команду и на одно слово |
+| `webhook/server.py` | Маленький сервер aiohttp, который отвечает `200` и работает после ответа |
+| `deploy/botslots.service` | Юнит systemd, чтобы бот перезапускался после падения и перезагрузки |
+
+## Telegram
+
+```bash
+cd telegram
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+export BOT_TOKEN="123456789:AAH..."   # из @BotFather
+python bot.py                          # polling, домен не нужен
+```
+
+С вебхуком вместо polling:
+
+```bash
+export WEBHOOK_URL="https://example.com/webhook"
+python bot.py
+python set_webhook.py                  # зарегистрирует адрес в Telegram
+```
+
+Не запускайте polling и вебхук одновременно. Иначе Telegram отвечает `409 Conflict: terminated by other getUpdates request`, и две копии бота делят одни сообщения.
+
+## Discord
+
+```bash
+cd discord
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+export DISCORD_TOKEN="..."             # Developer Portal, Bot, Reset Token
+python bot.py
+```
+
+В Developer Portal включите **Message Content Intent** только если бот читает сообщения. Бот, который просит выключенный intent, сразу уходит в офлайн с кодом `4014`.
+
+## Где это держать
+
+На ноутбуке бот останавливается, когда ноутбук закрывают. На сервере тот же файл работает под systemd:
+
+```
+cp deploy/botslots.service /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now botslots
+journalctl -u botslots -f
+```
+
+Если свой сервер держать не хочется, шаблоны без изменений работают на панели для ботов: слот, лог в браузере, кнопка перезапуска: [chator.space](https://chator.space). Бесплатный слот — 128 МБ, один слот, три запуска в день, карта не нужна.
+
+## Когда что-то сломалось
+
+Бесплатно, без регистрации, ничего не загружается на сервер:
+
+- [Починить бота по симптому](https://chator.space/ru/fix): 16 симптомов, первый шаг к каждому
+- [Разбор кодов ошибок](https://chator.space/ru/tools/errors): 401, 403, 409, 429 и ещё 14
+- [Проверка токена Telegram](https://chator.space/ru/tools/token): жив ли токен и куда идут обновления
+- [Проверка токена Discord](https://chator.space/ru/tools/discord-token): имя бота, id и ссылка-приглашение
+- [Проверка адреса вебхука](https://chator.space/ru/tools/http): один POST, код ответа и время
+- [Проверка JSON](https://chator.space/ru/tools/json): точная строка и колонка первой ошибки
+
+长 разборы в заметках: [chator.space/ru/blog](https://chator.space/ru/blog). English README: [README.md](README.md).
+
+## Лицензия
+
+MIT. Копируйте файлы и меняйте под себя.
