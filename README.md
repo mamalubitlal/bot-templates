@@ -1,0 +1,82 @@
+# Minimal bot templates: Telegram (aiogram 3) and Discord (discord.py)
+
+Two small, working bots and one webhook server. Each one is a single file. No database, no framework, no test suite.
+
+They are here because most "my bot does not answer" problems come from the same five setup mistakes. These templates have the right setup from the start:
+
+- the token is read from an environment variable, never pasted into the code
+- the Discord bot asks only for the intents it uses
+- the webhook server answers `200` and does nothing slow in the handler
+- only one process runs one token, so you never get `409 Conflict`
+
+## What is inside
+
+| Path | What it is |
+| --- | --- |
+| `telegram/bot.py` | Telegram echo bot on aiogram 3, polling or webhook |
+| `telegram/set_webhook.py` | One command to point Telegram at your HTTPS address |
+| `discord/bot.py` | Discord bot on discord.py that answers one command and one word |
+| `webhook/server.py` | A tiny aiohttp server that answers `200` to a Telegram webhook |
+| `deploy/botslots.service` | A systemd unit so the bot restarts after a crash or a reboot |
+
+## Telegram
+
+```bash
+cd telegram
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+export BOT_TOKEN="123456789:AAH..."   # from @BotFather
+python bot.py                          # polling, no domain needed
+```
+
+With a webhook instead of polling:
+
+```bash
+export WEBHOOK_URL="https://example.com/webhook"
+python bot.py
+python set_webhook.py                  # registers the address with Telegram
+```
+
+Never run polling and a webhook at the same time. If you do, Telegram answers `409 Conflict: terminated by other getUpdates request`, and two copies of your bot fight over the same messages.
+
+## Discord
+
+```bash
+cd discord
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+export DISCORD_TOKEN="..."             # Developer Portal, Bot, Reset Token
+python bot.py
+```
+
+In the Developer Portal turn on **Message Content Intent** only if the bot reads messages. A bot that asks for an intent that is off goes offline at once with close code `4014`.
+
+## Running it somewhere that stays up
+
+A bot on a laptop stops when the laptop closes. On a server, the same file runs under systemd:
+
+```
+cp deploy/botslots.service /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now botslots
+journalctl -u botslots -f
+```
+
+If you would rather not keep a server yourself, the templates run unchanged on a bot panel with a slot, a log in the browser and a restart button: [chator.space](https://chator.space). The free slot is 128 MB, one slot, three runs a day, no card.
+
+## When it breaks
+
+Free, no sign-up, nothing uploaded:
+
+- [Fix my bot, symptom by symptom](https://chator.space/fix): 16 symptoms, one first step each
+- [Which error code did you get](https://chator.space/tools/errors): 401, 403, 409, 429 and 14 others
+- [Telegram token check](https://chator.space/tools/token): is the token alive, and where do its updates go
+- [Discord token check](https://chator.space/tools/discord-token): the bot name, the id and an invite link
+- [Webhook address check](https://chator.space/tools/http): one POST, the status code and the time
+- [JSON check](https://chator.space/tools/json): names the first broken line and column
+
+The long versions are in the notes: [chator.space/blog](https://chator.space/blog) (English) and [chator.space/ru/blog](https://chator.space/ru/blog) (Russian).
+
+## License
+
+MIT. Copy the files and change them.
