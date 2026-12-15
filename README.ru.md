@@ -75,7 +75,7 @@ journalctl -u botslots -f
 - [Проверка адреса вебхука](https://chator.space/ru/tools/http): один POST, код ответа и время
 - [Проверка JSON](https://chator.space/ru/tools/json): точная строка и колонка первой ошибки
 
-长 разборы в заметках: [chator.space/ru/blog](https://chator.space/ru/blog). English README: [README.md](README.md).
+Полные разборы в заметках: [chator.space/ru/blog](https://chator.space/ru/blog). English README: [README.md](README.md).
 
 ## Лицензия
 
