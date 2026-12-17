@@ -17,6 +17,7 @@ They are here because most "my bot does not answer" problems come from the same 
 | --- | --- |
 | `telegram/bot.py` | Telegram echo bot on aiogram 3, polling or webhook |
 | `telegram/set_webhook.py` | One command to point Telegram at your HTTPS address |
+| `telegram/welcome_bot.py` | Welcome bot for groups: greets new members, `/setwelcome` text, stdlib only |
 | `discord/bot.py` | Discord bot on discord.py that answers one command and one word |
 | `webhook/server.py` | A tiny aiohttp server that answers `200` to a Telegram webhook |
 | `deploy/botslots.service` | A systemd unit so the bot restarts after a crash or a reboot |
@@ -64,14 +65,14 @@ systemctl enable --now botslots
 journalctl -u botslots -f
 ```
 
-If you would rather not keep a server yourself, the templates run unchanged on a bot panel with a slot, a log in the browser and a restart button: [chator.space](https://chator.space). The free slot is 128 MB, one slot, three runs a day, no card.
+If you would rather not keep a server yourself, the templates run unchanged on a bot panel with a slot, a log in the browser and a restart button: [chator.space](https://chator.space). Ready-made bots that need no code are in the store: [chator.space/store](https://chator.space/store). The free slot is 128 MB, one slot, three runs a day, no card.
 
 ## When it breaks
 
 Free, no sign-up, nothing uploaded:
 
-- [Fix my bot, symptom by symptom](https://chator.space/fix): 16 symptoms, one first step each
-- [Which error code did you get](https://chator.space/tools/errors): 401, 403, 409, 429 and 14 others
+- [Fix my bot, symptom by symptom](https://chator.space/fix): 42 symptoms, one first step each
+- [Which error code did you get](https://chator.space/tools/errors): Telegram, Discord and aiogram errors, 20 entries
 - [Telegram token check](https://chator.space/tools/token): is the token alive, and where do its updates go
 - [Discord token check](https://chator.space/tools/discord-token): the bot name, the id and an invite link
 - [Webhook address check](https://chator.space/tools/http): one POST, the status code and the time
