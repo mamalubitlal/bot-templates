@@ -15,6 +15,7 @@
 | --- | --- |
 | `telegram/bot.py` | Бот-эхо на aiogram 3, polling или вебхук |
 | `telegram/set_webhook.py` | Одна команда, чтобы указать Telegram ваш адрес HTTPS |
+| `telegram/welcome_bot.py` | Бот приветствия для групп: здоровается с новыми участниками, текст через `/setwelcome`, только stdlib |
 | `discord/bot.py` | Бот Discord на discord.py, отвечает на команду и на одно слово |
 | `webhook/server.py` | Маленький сервер aiohttp, который отвечает `200` и работает после ответа |
 | `deploy/botslots.service` | Юнит systemd, чтобы бот перезапускался после падения и перезагрузки |
@@ -62,14 +63,14 @@ systemctl enable --now botslots
 journalctl -u botslots -f
 ```
 
-Если свой сервер держать не хочется, шаблоны без изменений работают на панели для ботов: слот, лог в браузере, кнопка перезапуска: [chator.space](https://chator.space). Бесплатный слот — 128 МБ, один слот, три запуска в день, карта не нужна.
+Если свой сервер держать не хочется, шаблоны без изменений работают на панели для ботов: слот, лог в браузере, кнопка перезапуска: [chator.space](https://chator.space). Готовые боты без кода есть в магазине: [chator.space/ru/store](https://chator.space/ru/store). Бесплатный слот — 128 МБ, один слот, три запуска в день, карта не нужна.
 
 ## Когда что-то сломалось
 
 Бесплатно, без регистрации, ничего не загружается на сервер:
 
-- [Починить бота по симптому](https://chator.space/ru/fix): 16 симптомов, первый шаг к каждому
-- [Разбор кодов ошибок](https://chator.space/ru/tools/errors): 401, 403, 409, 429 и ещё 14
+- [Починить бота по симптому](https://chator.space/ru/fix): 42 симптома, первый шаг к каждому
+- [Разбор кодов ошибок](https://chator.space/ru/tools/errors): ошибки Telegram, Discord и aiogram, 20 записей
 - [Проверка токена Telegram](https://chator.space/ru/tools/token): жив ли токен и куда идут обновления
 - [Проверка токена Discord](https://chator.space/ru/tools/discord-token): имя бота, id и ссылка-приглашение
 - [Проверка адреса вебхука](https://chator.space/ru/tools/http): один POST, код ответа и время
