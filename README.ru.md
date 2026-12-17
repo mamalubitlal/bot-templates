@@ -69,7 +69,7 @@ journalctl -u botslots -f
 
 Бесплатно, без регистрации, ничего не загружается на сервер:
 
-- [Починить бота по симптому](https://chator.space/ru/fix): 43 симптома, первый шаг к каждому
+- [Починить бота по симптому](https://chator.space/ru/fix): 44 симптома, первый шаг к каждому
 - [Разбор кодов ошибок](https://chator.space/ru/tools/errors): ошибки Telegram, Discord и aiogram, 20 записей
 - [Проверка токена Telegram](https://chator.space/ru/tools/token): жив ли токен и куда идут обновления
 - [Проверка токена Discord](https://chator.space/ru/tools/discord-token): имя бота, id и ссылка-приглашение
