@@ -71,7 +71,7 @@ If you would rather not keep a server yourself, the templates run unchanged on a
 
 Free, no sign-up, nothing uploaded:
 
-- [Fix my bot, symptom by symptom](https://chator.space/fix): 96 symptoms, one first step each
+- [Fix my bot, symptom by symptom](https://chator.space/fix): 97 symptoms, one first step each
 - [Which error code did you get](https://chator.space/tools/errors): Telegram, Discord and aiogram errors, 20 entries
 - [Telegram token check](https://chator.space/tools/token): is the token alive, and where do its updates go
 - [Discord token check](https://chator.space/tools/discord-token): the bot name, the id and an invite link
