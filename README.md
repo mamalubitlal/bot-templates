@@ -79,7 +79,7 @@ Free, no sign-up, nothing uploaded:
 - [Webhook address check](https://chator.space/tools/http): one POST, the status code and the time
 - [JSON check](https://chator.space/tools/json): names the first broken line and column
 
-Newest notes: [where aiogram 3 keeps FSM state](https://chator.space/blog/aiogram-fsm-storage), memory, Redis or SQLite; [a command menu with setMyCommands](https://chator.space/blog/bot-command-menu), the limit of 100 and scopes; [middleware order and data](https://chator.space/blog/aiogram-middleware).
+Newest notes: [where aiogram 3 keeps FSM state](https://chator.space/blog/aiogram-fsm-storage), memory, Redis or SQLite; [a command menu with setMyCommands](https://chator.space/blog/bot-command-menu), the limit of 100 and scopes; [middleware order and data](https://chator.space/blog/aiogram-middleware). Deploys: [one push from GitHub](https://chator.space/blog/deploy-from-github).
 
 The long versions are in the notes: [chator.space/blog](https://chator.space/blog) (English) and [chator.space/ru/blog](https://chator.space/ru/blog) (Russian).
 
