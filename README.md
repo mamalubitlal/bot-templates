@@ -71,13 +71,15 @@ If you would rather not keep a server yourself, the templates run unchanged on a
 
 Free, no sign-up, nothing uploaded:
 
-- [Fix my bot, symptom by symptom](https://chator.space/fix): 113 symptoms, one first step each
+- [Fix my bot, symptom by symptom](https://chator.space/fix): 114 symptoms, one first step each
 - [Mini App theme tester](https://chator.space/tools/minitheme): pick themeParams colours, see a live preview, copy CSS variables
 - [Which error code did you get](https://chator.space/tools/errors): Telegram, Discord and aiogram errors, 20 entries
 - [Telegram token check](https://chator.space/tools/token): is the token alive, and where do its updates go
 - [Discord token check](https://chator.space/tools/discord-token): the bot name, the id and an invite link
 - [Webhook address check](https://chator.space/tools/http): one POST, the status code and the time
 - [JSON check](https://chator.space/tools/json): names the first broken line and column
+
+Newest note: [where aiogram 3 keeps FSM state](https://chator.space/blog/aiogram-fsm-storage), memory, Redis or SQLite, and what breaks most often.
 
 The long versions are in the notes: [chator.space/blog](https://chator.space/blog) (English) and [chator.space/ru/blog](https://chator.space/ru/blog) (Russian).
 
