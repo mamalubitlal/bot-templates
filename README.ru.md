@@ -63,7 +63,7 @@ systemctl enable --now botslots
 journalctl -u botslots -f
 ```
 
-Если свой сервер держать не хочется, шаблоны без изменений работают на панели для ботов: слот, лог в браузере, кнопка перезапуска: [chator.space](https://chator.space). Готовые боты без кода есть в магазине: [chator.space/ru/store](https://chator.space/ru/store). Бесплатный слот — 128 МБ, один слот, три запуска в день, карта не нужна.
+Если свой сервер держать не хочется, шаблоны без изменений работают на панели для ботов: слот, лог в браузере, кнопка перезапуска: [chator.space](https://chator.space). Готовые боты без кода есть в магазине: [chator.space/ru/store](https://chator.space/ru/store). Бесплатный слот — 128 МБ, один слот, три окна в сутки, карта не нужна.
 
 ## Когда что-то сломалось
 
@@ -76,6 +76,8 @@ journalctl -u botslots -f
 - [Проверка токена Discord](https://chator.space/ru/tools/discord-token): имя бота, id и ссылка-приглашение
 - [Проверка адреса вебхука](https://chator.space/ru/tools/http): один POST, код ответа и время
 - [Проверка JSON](https://chator.space/ru/tools/json): точная строка и колонка первой ошибки
+
+Новые заметки: [аналитика бота, три числа](https://chator.space/ru/blog/telegram-bot-analytics); [HTTPS для вебхука, certbot и продление](https://chator.space/ru/blog/bot-certbot).
 
 Полные разборы в заметках: [chator.space/ru/blog](https://chator.space/ru/blog). English README: [README.md](README.md).
 
