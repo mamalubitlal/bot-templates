@@ -77,7 +77,7 @@ journalctl -u botslots -f
 - [Проверка адреса вебхука](https://chator.space/ru/tools/http): один POST, код ответа и время
 - [Проверка JSON](https://chator.space/ru/tools/json): точная строка и колонка первой ошибки
 
-Новые заметки: [аналитика бота, три числа](https://chator.space/ru/blog/telegram-bot-analytics); [HTTPS для вебхука, certbot и продление](https://chator.space/ru/blog/bot-certbot); [502 у вебхука](https://chator.space/ru/blog/bot-502); [traceback в логе](https://chator.space/ru/blog/bot-traceback).
+Новые заметки: [аналитика бота, три числа](https://chator.space/ru/blog/telegram-bot-analytics); [HTTPS для вебхука, certbot и продление](https://chator.space/ru/blog/bot-certbot); [502 у вебхука](https://chator.space/ru/blog/bot-502); [traceback в логе](https://chator.space/ru/blog/bot-traceback); [следить снаружи](https://chator.space/ru/blog/bot-uptime-monitor).
 
 Полные разборы в заметках: [chator.space/ru/blog](https://chator.space/ru/blog). English README: [README.md](README.md).
 
