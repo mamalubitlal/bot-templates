@@ -18,6 +18,7 @@ They are here because most "my bot does not answer" problems come from the same 
 | `telegram/bot.py` | Telegram echo bot on aiogram 3, polling or webhook |
 | `telegram/set_webhook.py` | One command to point Telegram at your HTTPS address |
 | `telegram/welcome_bot.py` | Welcome bot for groups: greets new members, `/setwelcome` text, stdlib only |
+| `telegram/hello_bot.py` | Echo bot with nothing to install: standard library only, `/start` and any text, clear log lines for a bad token (401) and two copies (409) |
 | `discord/bot.py` | Discord bot on discord.py that answers one command and one word |
 | `webhook/server.py` | A tiny aiohttp server that answers `200` to a Telegram webhook |
 | `deploy/botslots.service` | A systemd unit so the bot restarts after a crash or a reboot |
@@ -30,6 +31,13 @@ python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 export BOT_TOKEN="123456789:AAH..."   # from @BotFather
 python bot.py                          # polling, no domain needed
+```
+
+Nothing to install, no venv, no `pip`: `telegram/hello_bot.py` runs on the system `python3` and uses only the standard library. It answers `/start` and repeats any text, and its log says in words what a 401 (bad token) and a 409 (two copies of the bot) mean.
+
+```bash
+export BOT_TOKEN="123456789:AAH..."
+python3 telegram/hello_bot.py
 ```
 
 With a webhook instead of polling:

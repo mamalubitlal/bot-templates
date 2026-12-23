@@ -16,6 +16,7 @@
 | `telegram/bot.py` | Бот-эхо на aiogram 3, polling или вебхук |
 | `telegram/set_webhook.py` | Одна команда, чтобы указать Telegram ваш адрес HTTPS |
 | `telegram/welcome_bot.py` | Бот приветствия для групп: здоровается с новыми участниками, текст через `/setwelcome`, только stdlib |
+| `telegram/hello_bot.py` | Бот-эхо без установки: только стандартная библиотека, `/start` и любой текст, понятные строки в логе про плохой токен (401) и две копии бота (409) |
 | `discord/bot.py` | Бот Discord на discord.py, отвечает на команду и на одно слово |
 | `webhook/server.py` | Маленький сервер aiohttp, который отвечает `200` и работает после ответа |
 | `deploy/botslots.service` | Юнит systemd, чтобы бот перезапускался после падения и перезагрузки |
@@ -39,6 +40,13 @@ python set_webhook.py                  # зарегистрирует адрес
 ```
 
 Не запускайте polling и вебхук одновременно. Иначе Telegram отвечает `409 Conflict: terminated by other getUpdates request`, и две копии бота делят одни сообщения.
+
+Ничего ставить не нужно, без venv и `pip`: `telegram/hello_bot.py` работает на системном `python3` и использует только стандартную библиотеку. Он отвечает на `/start` и повторяет любой текст, а в логе словами пишет, что значит 401 (плохой токен) и 409 (две копии бота).
+
+```bash
+export BOT_TOKEN="123456789:AAH..."
+python3 telegram/hello_bot.py
+```
 
 ## Discord
 
