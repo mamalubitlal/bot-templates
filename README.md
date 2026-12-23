@@ -2,7 +2,7 @@
 
 Русская версия: [README.ru.md](README.ru.md)
 
-Two small, working bots and one webhook server. Each one is a single file. No database, no framework, no test suite.
+Four small, working bots and one webhook server. Each one is a single file. No database, no framework, no test suite.
 
 They are here because most "my bot does not answer" problems come from the same five setup mistakes. These templates have the right setup from the start:
 
@@ -19,6 +19,7 @@ They are here because most "my bot does not answer" problems come from the same 
 | `telegram/set_webhook.py` | One command to point Telegram at your HTTPS address |
 | `telegram/welcome_bot.py` | Welcome bot for groups: greets new members, `/setwelcome` text, stdlib only |
 | `telegram/hello_bot.py` | Echo bot with nothing to install: standard library only, `/start` and any text, clear log lines for a bad token (401) and two copies (409) |
+| `telegram/menu_bot.py` | Bot with an inline button menu and a small sqlite note store: `/note`, `/notes`, `/clear`, callback popups, stdlib only |
 | `discord/bot.py` | Discord bot on discord.py that answers one command and one word |
 | `webhook/server.py` | A tiny aiohttp server that answers `200` to a Telegram webhook |
 | `deploy/botslots.service` | A systemd unit so the bot restarts after a crash or a reboot |
@@ -49,6 +50,17 @@ python set_webhook.py                  # registers the address with Telegram
 ```
 
 Never run polling and a webhook at the same time. If you do, Telegram answers `409 Conflict: terminated by other getUpdates request`, and two copies of your bot fight over the same messages.
+
+## Buttons and a little storage: `menu_bot.py`
+
+```bash
+export BOT_TOKEN="123456789:AAH..."
+python3 telegram/menu_bot.py
+```
+
+Send `/start` and you get two buttons. One answers in a popup, the other answers silently. `/note buy milk` saves a line in `menu_bot.sqlite3` next to the file, `/notes` lists it, `/clear` deletes it. Also standard library only.
+
+One rule about buttons: every callback needs an `answerCallbackQuery` call, or Telegram keeps the button spinning on the phone. The template calls it for each button, including the unknown one.
 
 ## Discord
 
