@@ -65,7 +65,7 @@ systemctl enable --now botslots
 journalctl -u botslots -f
 ```
 
-If you would rather not keep a server yourself, the templates run unchanged on a bot panel with a slot, a log in the browser and a restart button: [chator.space](https://chator.space). Ready-made bots that need no code are in the store: [chator.space/store](https://chator.space/store). The free slot is 128 MB, one slot, three runs a day, no card.
+If you would rather not keep a server yourself, the templates run unchanged on a bot panel with a slot, a log in the browser and a restart button: [chator.space](https://chator.space/?utm_source=github&utm_medium=readme&utm_campaign=bot-templates). The free slot is 128 MB, one slot, nine hours a day in three windows (02:00-05:00, 09:00-12:00, 17:00-20:00 UTC), no card. Ready-made bots that need no code are in the store: [chator.space/store](https://chator.space/store?utm_source=github&utm_medium=readme&utm_campaign=bot-templates).
 
 ## When it breaks
 
