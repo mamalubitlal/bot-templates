@@ -63,7 +63,7 @@ systemctl enable --now botslots
 journalctl -u botslots -f
 ```
 
-Если свой сервер держать не хочется, шаблоны без изменений работают на панели для ботов: слот, лог в браузере, кнопка перезапуска: [chator.space](https://chator.space). Готовые боты без кода есть в магазине: [chator.space/ru/store](https://chator.space/ru/store). Бесплатный слот — 128 МБ, один слот, три окна в сутки, карта не нужна.
+Если свой сервер держать не хочется, шаблоны без изменений работают на панели для ботов: слот, лог в браузере, кнопка перезапуска: [chator.space](https://chator.space/?utm_source=github&utm_medium=readme&utm_campaign=bot-templates). Бесплатный слот — 128 МБ, один слот, 9 часов в день в три окна (02:00–05:00, 09:00–12:00, 17:00–20:00 UTC), карта не нужна. Готовые боты без кода есть в магазине: [chator.space/ru/store](https://chator.space/ru/store?utm_source=github&utm_medium=readme&utm_campaign=bot-templates).
 
 ## Когда что-то сломалось
 
